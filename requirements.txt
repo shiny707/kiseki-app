@@ -1,0 +1,8 @@
+flet
+requests
+qrcode[pil]
+cryptography
+websockets
+telethon
+pysocks
+paho-mqtt

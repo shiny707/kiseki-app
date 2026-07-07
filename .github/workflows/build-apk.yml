@@ -1,0 +1,30 @@
+name: Build KISEKI APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Flet and deps
+        run: |
+          pip install --upgrade pip
+          pip install flet requests "qrcode[pil]" cryptography websockets telethon pysocks paho-mqtt
+
+      - name: Build APK
+        run: flet build apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kiseki-apk
+          path: build/apk/*.apk
